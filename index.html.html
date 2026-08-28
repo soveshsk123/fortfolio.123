@@ -1,0 +1,555 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>therealpbzone</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary-color: #f59e0b;
+            --primary-hover: #d97706;
+            --bg-dark: #0c0d14;
+            --card-bg: #13151f;
+            --card-border: #232738;
+            --text-light: #f8fafc;
+            --text-gray: #94a3b8;
+            --glow-color: rgba(245, 158, 11, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        h1, h2, h3, h4, .logo, .counter {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navbar */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background-color: rgba(12, 13, 20, 0.85);
+            backdrop-filter: blur(12px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--card-border);
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--primary-color);
+            text-transform: lowercase;
+            letter-spacing: 0.5px;
+            text-shadow: 0 0 15px var(--glow-color);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            background:
+                linear-gradient(rgba(12, 13, 20, 0.8), rgba(12, 13, 20, 1)),
+                url('https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=1950&q=80')
+                no-repeat center center/cover;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+            margin-top: 60px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .hero h1 span {
+            color: var(--primary-color);
+            text-shadow: 0 0 25px var(--glow-color);
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            color: var(--text-gray);
+            max-width: 620px;
+            margin-bottom: 35px;
+            font-weight: 400;
+        }
+
+        .btn {
+            background-color: var(--primary-color);
+            color: #0c0d14;
+            padding: 14px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+            display: inline-block;
+            box-shadow: 0 4px 20px var(--glow-color);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            background-color: var(--primary-hover);
+            box-shadow: 0 6px 25px rgba(245, 158, 11, 0.4);
+        }
+
+        /* Section */
+        section {
+            padding: 90px 8%;
+            text-align: center;
+        }
+
+        section h2 {
+            font-size: 2.3rem;
+            margin-bottom: 50px;
+            font-weight: 700;
+            position: relative;
+        }
+
+        section h2::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background-color: var(--primary-color);
+            margin: 12px auto 0;
+            border-radius: 2px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            padding: 40px 30px;
+            border-radius: 16px;
+            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid var(--card-border);
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            border-color: var(--primary-color);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .card i {
+            font-size: 2.4rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        .card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .card p {
+            color: var(--text-gray);
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        /* Highlights */
+        .highlights {
+            background-color: #090a10;
+        }
+
+        .counter {
+            font-size: 2.6rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            margin-bottom: 5px;
+        }
+
+        /* Gallery */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-grid img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 12px;
+            border: 1px solid var(--card-border);
+            filter: grayscale(30%);
+            transition: all 0.3s ease;
+        }
+
+        .gallery-grid img:hover {
+            filter: grayscale(0%);
+            transform: scale(1.02);
+            border-color: var(--primary-color);
+        }
+
+        /* Feedback */
+        .feedback-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .feedback-card {
+            background-color: var(--card-bg);
+            padding: 30px;
+            border-radius: 14px;
+            text-align: left;
+            border: 1px solid var(--card-border);
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .stars {
+            color: #fbbf24;
+            margin-top: 10px;
+            font-size: 0.9rem;
+        }
+
+        .feedback-card h4 {
+            margin-top: 6px;
+            color: var(--text-light);
+            font-weight: 600;
+        }
+
+        /* Instagram Floating Button */
+        .instagram-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+
+            width: 60px;
+            height: 60px;
+
+            border-radius: 50%;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            color: white;
+            font-size: 32px;
+            text-decoration: none;
+
+            background: linear-gradient(
+                45deg,
+                #feda75,
+                #fa7e1e,
+                #d62976,
+                #962fbf,
+                #4f5bd5
+            );
+
+            box-shadow: 0 6px 20px rgba(214, 41, 118, 0.4);
+
+            z-index: 1000;
+
+            transition: transform 0.3s ease,
+                        box-shadow 0.3s ease;
+        }
+
+        .instagram-float:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 25px rgba(214, 41, 118, 0.6);
+        }
+
+        footer {
+            text-align: center;
+            padding: 35px 20px;
+            color: var(--text-gray);
+            font-size: 0.9rem;
+            border-top: 1px solid var(--card-border);
+            background-color: #090a10;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header {
+                justify-content: center;
+                padding: 15px;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            section {
+                padding: 60px 5%;
+            }
+
+            .instagram-float {
+                width: 55px;
+                height: 55px;
+                bottom: 20px;
+                right: 20px;
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">therealpbzone</div>
+    </header>
+
+    <section class="hero" id="home">
+        <h1>Welcome To <span>therealpbzone</span></h1>
+
+        <p>
+            Modern premium club platform with fast registration,
+            trusted support, secure communication and smooth user experience.
+        </p>
+
+        <a href="https://google.com" class="btn">
+            Join Now
+        </a>
+    </section>
+
+    <section>
+        <h2>About Our Platform</h2>
+
+        <div class="grid">
+
+            <div class="card">
+                <i class="fa-solid fa-users"></i>
+                <h3>Trusted Community</h3>
+                <p>
+                    Thousands of users trust our platform because of our secure
+                    process, fast support and modern user experience.
+                </p>
+            </div>
+
+            <div class="card">
+                <i class="fa-solid fa-lock"></i>
+                <h3>Privacy First</h3>
+                <p>
+                    Your privacy and personal information are protected with
+                    complete confidentiality and safety.
+                </p>
+            </div>
+
+            <div class="card">
+                <i class="fa-solid fa-gem"></i>
+                <h3>Premium Quality</h3>
+                <p>
+                    We focus on providing a premium design and smooth experience
+                    for all visitors and members.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="features">
+        <h2>Our Features</h2>
+
+        <div class="grid">
+
+            <div class="card">
+                <i class="fa-solid fa-shield-halved"></i>
+                <h3>Safe &amp; Secure</h3>
+                <p>
+                    Advanced privacy support and secure user communication system.
+                </p>
+            </div>
+
+            <div class="card">
+                <i class="fa-solid fa-headset"></i>
+                <h3>24/7 Support</h3>
+                <p>
+                    Our support team is always ready to help you anytime.
+                </p>
+            </div>
+
+            <div class="card">
+                <i class="fa-solid fa-bolt"></i>
+                <h3>Fast Process</h3>
+                <p>
+                    Simple registration process with quick response and verification.
+                </p>
+            </div>
+
+            <div class="card">
+                <i class="fa-solid fa-star"></i>
+                <h3>Premium Experience</h3>
+                <p>
+                    Modern design, easy navigation and mobile friendly experience.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="highlights">
+        <h2>Platform Highlights</h2>
+
+        <div class="grid">
+
+            <div class="card">
+                <div class="counter">10K+</div>
+                <p>
+                    Happy Users Connected Successfully Through Our Platform.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="counter">24/7</div>
+                <p>
+                    Support Available Anytime For Better User Experience.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="counter">99%</div>
+                <p>
+                    Positive Feedback And Excellent User Satisfaction Rate.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="counter">
+                    <i class="fa-solid fa-circle-check"
+                       style="font-size:2rem; margin:0;">
+                    </i>
+                </div>
+
+                <p>
+                    Verified Modern And Trusted Registration Process For New Members.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <section>
+
+        <div class="card"
+             style="max-width: 600px; margin: 0 auto; border: 1px solid var(--primary-color);">
+
+            <i class="fa-solid fa-indian-rupee-sign"></i>
+
+            <h3>Registration Charge</h3>
+
+            <p>
+                One time registration charge is ₹1000 only with complete support
+                and fast verification process.
+            </p>
+
+        </div>
+
+    </section>
+
+    <section id="gallery">
+
+        <h2>Gallery</h2>
+
+        <div class="gallery-grid">
+
+            <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=600&q=80"
+                 alt="Club Event">
+
+            <img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=600&q=80"
+                 alt="Music System">
+
+            <img src="https://images.unsplash.com/photo-1486591978090-58e619d37fe7?auto=format&fit=crop&w=600&q=80"
+                 alt="Premium Lounge">
+
+            <img src="https://images.unsplash.com/photo-1545128485-c400e7702796?auto=format&fit=crop&w=600&q=80"
+                 alt="Party Lights">
+
+        </div>
+
+    </section>
+
+    <section id="feedback">
+
+        <h2>Customer Feedback</h2>
+
+        <div class="feedback-grid">
+
+            <div class="feedback-card">
+                <p>
+                    "Amazing experience! Support team bahut helpful hai."
+                </p>
+
+                <div class="stars">⭐⭐⭐⭐⭐</div>
+
+                <h4>Riya</h4>
+            </div>
+
+            <div class="feedback-card">
+                <p>
+                    "Mujhe yaha se kaafi achha earning mila. Highly recommended."
+                </p>
+
+                <div class="stars">⭐⭐⭐⭐⭐</div>
+
+                <h4>Arun</h4>
+            </div>
+
+            <div class="feedback-card">
+                <p>
+                    "Safe &amp; secure platform. Privacy fully maintained."
+                </p>
+
+                <div class="stars">⭐⭐⭐⭐⭐</div>
+
+                <h4>Priya</h4>
+            </div>
+
+        </div>
+
+    </section>
+
+    <footer>
+        <p>© 2026 therealpbzone. All Rights Reserved.</p>
+    </footer>
+
+    <!-- Instagram Button -->
+    <a href="https://www.instagram.com/rxr_sks/"
+       class="instagram-float"
+       target="_blank"
+       rel="noopener noreferrer"
+       aria-label="Follow us on Instagram">
+
+        <i class="fa-brands fa-instagram"></i>
+
+    </a>
+
+</body>
+</html>
